@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>강민상 포트폴리오</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --purple-deep: #1a1040;
+      --purple-mid:  #231952;
+      --navy-dark:   #0f1b35;
+      --navy-mid:    #162040;
+      --slate:       #1c2545;
+      --indigo:      #1e2a50;
+      --dark-footer: #0a0f20;
+      --accent:      #4d9fff;
+      --accent-glow: rgba(77,159,255,0.18);
+      --accent2:     #a78bfa;
+      --white:       #ffffff;
+      --text-main:   #e8eaf6;
+      --text-muted:  #8b92b8;
+      --border:      rgba(255,255,255,0.08);
+      --card-bg:     rgba(255,255,255,0.04);
+      --card-hover:  rgba(255,255,255,0.08);
+      --nav-h:       60px;
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-main);
+      background: var(--purple-deep);
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--white); }
+    img { display: block; max-width: 100%; }
+
+    /* ===== FIX 1: scroll-margin so nav doesn't hide headings ===== */
+    section { scroll-margin-top: var(--nav-h); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--purple-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 4px; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ============================================================
+       FIXED NAV
+    ============================================================ */
+    #site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(26,16,64,0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    #site-nav .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-h);
+    }
+    .nav-logo {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.05rem;
+      color: var(--white);
+      letter-spacing: .06em;
+      flex-shrink: 0;
+    }
+    #nav-links {
+      list-style: none;
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    #nav-links li a {
+      display: block;
+      padding: .35rem .85rem;
+      font-size: .82rem;
+      color: var(--text-muted);
+      letter-spacing: .04em;
+      border-radius: 999px;
+      transition: color .2s, background .2s;
+    }
+    #nav-links li a:hover { color: var(--white); background: rgba(255,255,255,.07); }
+
+    /* ===== FIX 2: Hamburger for mobile ===== */
+    #hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+    #hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--text-muted);
+      border-radius: 2px;
+      transition: transform .25s, opacity .25s;
+    }
+    #hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #hamburger.open span:nth-child(2) { opacity: 0; }
+    #hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* mobile dropdown */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      z-index: 190;
+      background: rgba(26,16,64,0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem 1.5rem;
+    }
+    #mobile-menu.open { display: block; }
+    #mobile-menu a {
+      display: block;
+      padding: .6rem 0;
+      font-size: .95rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    #mobile-menu a:hover { color: var(--white); }
+
+    /* ===== Admin button in nav ===== */
+    .nav-admin-btn {
+      font-size: .75rem;
+      padding: .3rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: border-color .2s, color .2s;
+      white-space: nowrap;
+    }
+    .nav-admin-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+    .nav-admin-btn.active { background: var(--accent2); color: #1a1040; border-color: var(--accent2); font-weight: 700; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #header {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 70% 60% at 70% 50%, rgba(100,60,200,.35) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(30,80,200,.25) 0%, transparent 60%),
+        linear-gradient(160deg, #231952 0%, #1a1040 50%, #0f1b35 100%);
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-h);
+      position: relative;
+      overflow: hidden;
+    }
+    #header::before {
+      content: '';
+      position: absolute;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      border: 1px solid rgba(167,139,250,.12);
+      top: 50%; right: -80px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    #header::after {
+      content: '';
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      border: 1px solid rgba(77,159,255,.10);
+      top: 50%; right: 60px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .hero-inner { padding: 5rem 0 6rem; }
+    .hero-badge {
+      display: inline-block;
+      font-size: .75rem; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(77,159,255,.3);
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      margin-bottom: 1.4rem;
+    }
+    #header-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: .8rem;
+    }
+    #header-name span {
+      background: linear-gradient(90deg, #a78bfa, #4d9fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #header-tagline {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 2.4rem;
+    }
+    /* ===== FIX 3: hero CTA colour stays white on hover ===== */
+    .hero-cta {
+      display: inline-block;
+      padding: .7rem 1.8rem;
+      background: linear-gradient(135deg, #4d9fff, #7c3aed);
+      color: #fff !important;
+      font-size: .9rem; font-weight: 500;
+      border-radius: 999px;
+      letter-spacing: .04em;
+      transition: opacity .2s, transform .2s;
+    }
+    .hero-cta:hover { opacity: .85; transform: translateY(-2px); color: #fff !important; }
+
+    /* ============================================================
+       SECTION SHARED
+    ============================================================ */
+    section { padding: 6rem 0; position: relative; }
+    .section-label {
+      font-size: .72rem; font-weight: 500;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.9rem; font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2.8rem;
+      position: relative; padding-bottom: .9rem;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute; left: 0; bottom: 0;
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       SECTION 1 — 자기소개 (navy-dark)
+    ============================================================ */
+    #about { background: var(--navy-dark); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    #about-photo-slot {
+      width: 180px; aspect-ratio: 3/4;
+      background: rgba(255,255,255,.06);
+      border: 2px dashed rgba(255,255,255,.14);
+      border-radius: var(--radius-md);
+      display: flex; flex-direction: column;
+      gap: .5rem; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: .82rem;
+      overflow: hidden;
+    }
+    #about-photo-slot img { width:100%; height:100%; object-fit:cover; }
+    #about-text { font-size: 1rem; color: var(--text-main); margin-bottom: 1.8rem; }
+    .info-table { border-collapse: collapse; width: 100%; }
+    .info-table tr { border-bottom: 1px solid var(--border); }
+    .info-table th, .info-table td { text-align: left; padding: .6rem 0; vertical-align: top; }
+    .info-table th { width: 130px; font-size: .82rem; font-weight: 400; color: var(--text-muted); letter-spacing: .04em; }
+    .info-table td { font-size: .95rem; color: var(--text-main); }
+
+    /* ============================================================
+       SECTION 2 — 교내외 활동 (navy-mid)
+    ============================================================ */
+    #activities { background: var(--navy-mid); }
+    .activity-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1.5rem;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .activity-item:last-of-type { border-bottom: none; }
+    .activity-meta { padding-top: .15rem; }
+    .activity-year { font-size: .8rem; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
+    .activity-type {
+      display: inline-block; margin-top: .3rem;
+      font-size: .7rem; padding: .15rem .55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(167,139,250,.4);
+      color: var(--accent2); letter-spacing: .06em;
+    }
+    .activity-item h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: .3rem; }
+    .activity-item p { font-size: .9rem; color: var(--text-muted); }
+    #add-activity-btn {
+      margin-top: 1.5rem;
+      padding: .5rem 1.2rem;
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,.2);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: .82rem;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: border-color .2s, color .2s;
+      display: none;
+    }
+    #add-activity-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ============================================================
+       SECTION 3 — 프로젝트 (slate)
+    ============================================================ */
+    #projects { background: var(--slate); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .project-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.6rem 1.8rem;
+      transition: background .25s, border-color .25s, transform .25s;
+    }
+    .project-item:hover { background: var(--card-hover); border-color: rgba(77,159,255,.25); transform: translateY(-3px); }
+    .project-period { font-size: .75rem; color: var(--accent); letter-spacing: .06em; margin-bottom: .5rem; }
+    .project-item h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; }
+    .project-item p { font-size: .88rem; color: var(--text-muted); margin-bottom: .8rem; }
+    .project-stack {
+      font-size: .78rem; color: var(--accent2);
+      background: rgba(167,139,250,.1);
+      border: 1px solid rgba(167,139,250,.2);
+      border-radius: var(--radius-sm);
+      padding: .25rem .7rem; display: inline-block;
+    }
+    #add-project-btn {
+      margin-top: 1.5rem;
+      padding: .5rem 1.2rem;
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,.2);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: .82rem; cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: border-color .2s, color .2s;
+      display: none;
+    }
+    #add-project-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ============================================================
+       SECTION 4 — 작품 사진 (indigo)
+    ============================================================ */
+    #gallery { background: var(--indigo); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .9rem;
+    }
+    .gallery-slot {
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,.04);
+      border: 1px dashed rgba(255,255,255,.12);
+      border-radius: var(--radius-md);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .4rem;
+      color: var(--text-muted); font-size: .8rem;
+      transition: border-color .2s;
+      overflow: hidden;
+    }
+    .gallery-slot:hover { border-color: rgba(77,159,255,.35); }
+    .gallery-slot img { width:100%; height:100%; object-fit:cover; }
+    /* ===== FIX 4: add-photo button ===== */
+    .gallery-add-slot {
+      aspect-ratio: 4/3;
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,.15);
+      border-radius: var(--radius-md);
+      display: none;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .4rem;
+      color: var(--text-muted); font-size: .8rem;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: border-color .2s, color .2s;
+    }
+    .gallery-add-slot:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ============================================================
+       SECTION 5 — 동영상 (navy-dark)
+    ============================================================ */
+    #video { background: var(--navy-dark); }
+    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .video-slot {
+      aspect-ratio: 16/9;
+      background: rgba(255,255,255,.04);
+      border: 1px dashed rgba(255,255,255,.12);
+      border-radius: var(--radius-md);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .5rem;
+      color: var(--text-muted); font-size: .82rem;
+      transition: border-color .2s;
+      overflow: hidden;
+    }
+    .video-slot:hover { border-color: rgba(77,159,255,.35); }
+    .video-slot iframe { width:100%; height:100%; border:none; }
+    /* ===== FIX 5: add-video button ===== */
+    .video-add-slot {
+      aspect-ratio: 16/9;
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,.15);
+      border-radius: var(--radius-md);
+      display: none;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .5rem;
+      color: var(--text-muted); font-size: .82rem;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: border-color .2s, color .2s;
+    }
+    .video-add-slot:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ============================================================
+       SECTION 6 — 연락처 (purple-mid)
+    ============================================================ */
+    #contact { background: var(--purple-mid); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-list { list-style: none; }
+    .contact-list li {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: .7rem;
+      transition: border-color .2s, background .2s;
+    }
+    .contact-list li:hover { border-color: rgba(77,159,255,.25); background: var(--card-hover); }
+    .contact-icon {
+      width: 36px; height: 36px;
+      background: var(--accent-glow);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-label { font-size: .72rem; color: var(--text-muted); letter-spacing: .06em; margin-bottom: .1rem; }
+    .contact-value { font-size: .95rem; color: var(--text-main); }
+    .contact-value a { color: var(--text-main); }
+    .contact-value a:hover { color: var(--accent); }
+    #contact-message {
+      font-size: 1rem; color: var(--text-muted); line-height: 1.9;
+      padding: 1.6rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      background: var(--dark-footer);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      text-align: center;
+    }
+    #footer-copy { font-size: .82rem; color: var(--text-muted); }
+
+    /* ============================================================
+       ADMIN — MODAL
+    ============================================================ */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #1c1840;
+      border: 1px solid rgba(167,139,250,.25);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 2.4rem;
+      width: 380px; max-width: 92vw;
+    }
+    .modal-box h3 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.3rem; color: var(--white);
+      margin-bottom: .4rem;
+    }
+    .modal-box p { font-size: .85rem; color: var(--text-muted); margin-bottom: 1.6rem; }
+    .modal-box input, .modal-box textarea, .modal-box select {
+      width: 100%; margin-bottom: .9rem;
+      padding: .65rem 1rem;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .modal-box input:focus, .modal-box textarea:focus { border-color: var(--accent2); }
+    .modal-box textarea { resize: vertical; min-height: 72px; }
+    .modal-error { font-size: .8rem; color: #f87171; margin-top: -.5rem; margin-bottom: .8rem; display: none; }
+    .modal-btns { display: flex; gap: .7rem; }
+    .btn-primary {
+      flex: 1; padding: .65rem;
+      background: linear-gradient(135deg, #4d9fff, #7c3aed);
+      color: #fff; border: none; border-radius: var(--radius-sm);
+      font-family: 'Noto Sans KR', sans-serif; font-size: .9rem; font-weight: 700;
+      cursor: pointer; transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: .85; }
+    .btn-ghost {
+      padding: .65rem 1.1rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-family: 'Noto Sans KR', sans-serif; font-size: .9rem;
+      cursor: pointer; transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--text-muted); color: var(--text-main); }
+
+    /* Admin floating toolbar */
+    #admin-toolbar {
+      display: none;
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 300;
+      background: #1c1840;
+      border: 1px solid rgba(167,139,250,.3);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      min-width: 180px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+    #admin-toolbar.open { display: block; }
+    #admin-toolbar h4 {
+      font-size: .7rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: .9rem;
+    }
+    .atb-btn {
+      display: block; width: 100%;
+      text-align: left; padding: .45rem .5rem;
+      background: transparent;
+      border: none; border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-family: 'Noto Sans KR', sans-serif; font-size: .82rem;
+      cursor: pointer; transition: background .15s, color .15s;
+      margin-bottom: .2rem;
+    }
+    .atb-btn:hover { background: rgba(255,255,255,.06); color: var(--white); }
+    .atb-btn.danger { color: #f87171; }
+    .atb-btn.danger:hover { background: rgba(248,113,113,.1); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 5rem; right: 1.5rem; z-index: 400;
+      background: var(--accent2); color: #1a1040;
+      font-size: .82rem; font-weight: 700;
+      padding: .5rem 1.2rem;
+      border-radius: var(--radius-sm);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+    }
+    .toast.show { opacity: 1; }
+
+    /* contenteditable highlight */
+    [contenteditable="true"] {
+      outline: 1px dashed rgba(167,139,250,.5) !important;
+      background: rgba(167,139,250,.05) !important;
+      border-radius: 3px;
+      cursor: text;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 700px) {
+      .about-grid     { grid-template-columns: 1fr; }
+      .contact-grid   { grid-template-columns: 1fr; }
+      .gallery-grid   { grid-template-columns: repeat(2,1fr); }
+      .video-grid     { grid-template-columns: 1fr; }
+      .activity-item  { grid-template-columns: 1fr; gap: .4rem; }
+      .projects-grid  { grid-template-columns: 1fr; }
+      .hero-inner     { padding: 3rem 0 4rem; }
+      #nav-links      { display: none; }
+      #hamburger      { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav id="site-nav" aria-label="주 내비게이션">
+  <div class="nav-inner">
+    <span class="nav-logo">강민상</span>
+    <ul id="nav-links">
+      <li><a href="#about">자기소개</a></li>
+      <li><a href="#activities">교내외 활동</a></li>
+      <li><a href="#projects">프로젝트 경험</a></li>
+      <li><a href="#gallery">작품 사진</a></li>
+      <li><a href="#video">동영상</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:.8rem;">
+      <button class="nav-admin-btn" id="admin-btn" onclick="openLoginModal()">관리자</button>
+      <button id="hamburger" aria-label="메뉴 열기" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu">
+  <a href="#about"      onclick="closeMobile()">자기소개</a>
+  <a href="#activities" onclick="closeMobile()">교내외 활동</a>
+  <a href="#projects"   onclick="closeMobile()">프로젝트 경험</a>
+  <a href="#gallery"    onclick="closeMobile()">작품 사진</a>
+  <a href="#video"      onclick="closeMobile()">동영상</a>
+  <a href="#contact"    onclick="closeMobile()">연락처</a>
+</div>
+
+
+<!-- ========== HERO ========== -->
+<header id="header">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-badge">선취업 후진학 준비생 포트폴리오</div>
+      <h1 id="header-name"><span>강민상</span></h1>
+      <p id="header-tagline">실무에서 먼저 배우고, 미래를 직접 설계하는 고등학생입니다.</p>
+      <a class="hero-cta" href="#about">포트폴리오 보기</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ========== 01 자기소개 ========== -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">01 — About</p>
+    <h2 class="section-title">자기소개</h2>
+    <div class="about-grid">
+      <div id="about-photo-slot">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="16" r="8" stroke="#8b92b8" stroke-width="1.5"/>
+          <path d="M5 38c0-8.284 6.716-15 15-15s15 6.716 15 15" stroke="#8b92b8" stroke-width="1.5"/>
+        </svg>
+        <span>프로필 사진</span>
+      </div>
+      <div>
+        <p id="about-text">
+          안녕하세요. 저는 현재 고등학교에 재학 중이며,
+          선취업 후진학을 목표로 꾸준히 준비하고 있습니다.
+          이 자리에 자신을 소개하는 글을 자유롭게 작성해 주세요.
+        </p>
+        <table class="info-table" id="about-info">
+          <tr><th>학교</th>        <td id="info-school">○○고등학교</td></tr>
+          <tr><th>학과 / 계열</th> <td id="info-dept">○○과</td></tr>
+          <tr><th>희망 직무</th>   <td id="info-job">희망 직무를 입력하세요</td></tr>
+          <tr><th>자격증</th>      <td id="info-cert">보유 자격증을 입력하세요</td></tr>
+          <tr><th>관심 분야</th>   <td id="info-interest">관심 분야를 입력하세요</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== 02 교내외 활동 ========== -->
+<section id="activities">
+  <div class="container">
+    <p class="section-label">02 — Activities</p>
+    <h2 class="section-title">주요 교내외 활동</h2>
+
+    <div id="activities-list">
+      <div class="activity-item" id="activity-1">
+        <div class="activity-meta">
+          <div class="activity-year" id="activity-1-year">2024</div>
+          <div class="activity-type" id="activity-1-type">교내</div>
+        </div>
+        <div>
+          <h3 id="activity-1-title">활동명을 입력하세요</h3>
+          <p id="activity-1-desc">활동에 대한 설명을 입력하세요. 어떤 역할을 했는지, 무엇을 배웠는지 작성해 주세요.</p>
+        </div>
+      </div>
+      <div class="activity-item" id="activity-2">
+        <div class="activity-meta">
+          <div class="activity-year" id="activity-2-year">2024</div>
+          <div class="activity-type" id="activity-2-type">교외</div>
+        </div>
+        <div>
+          <h3 id="activity-2-title">활동명을 입력하세요</h3>
+          <p id="activity-2-desc">활동에 대한 설명을 입력하세요.</p>
+        </div>
+      </div>
+      <div class="activity-item" id="activity-3">
+        <div class="activity-meta">
+          <div class="activity-year" id="activity-3-year">2023</div>
+          <div class="activity-type" id="activity-3-type">교내</div>
+        </div>
+        <div>
+          <h3 id="activity-3-title">활동명을 입력하세요</h3>
+          <p id="activity-3-desc">활동에 대한 설명을 입력하세요.</p>
+        </div>
+      </div>
+    </div>
+    <!-- 항목 추가 시: 위 .activity-item 블록을 복사하고 id 숫자를 올려주세요 -->
+    <button id="add-activity-btn" onclick="openActivityModal()">+ 활동 추가</button>
+  </div>
+</section>
+
+
+<!-- ========== 03 프로젝트 ========== -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">03 — Projects</p>
+    <h2 class="section-title">프로젝트 경험</h2>
+
+    <div class="projects-grid" id="projects-list">
+      <div class="project-item" id="project-1">
+        <div class="project-period" id="project-1-period">2024.03 – 2024.06 · 팀 프로젝트</div>
+        <h3 id="project-1-title">프로젝트 이름을 입력하세요</h3>
+        <p id="project-1-desc">프로젝트에 대한 설명을 입력하세요. 어떤 문제를 해결했는지, 본인의 역할은 무엇이었는지 작성해 주세요.</p>
+        <span class="project-stack" id="project-1-stack">Python · Figma · Excel</span>
+      </div>
+      <div class="project-item" id="project-2">
+        <div class="project-period" id="project-2-period">2023.09 – 2023.12 · 개인 프로젝트</div>
+        <h3 id="project-2-title">프로젝트 이름을 입력하세요</h3>
+        <p id="project-2-desc">프로젝트에 대한 설명을 입력하세요.</p>
+        <span class="project-stack" id="project-2-stack">사용 기술 / 도구</span>
+      </div>
+    </div>
+    <!-- 항목 추가 시: 위 .project-item 블록을 복사하고 id 숫자를 올려주세요 -->
+    <button id="add-project-btn" onclick="openProjectModal()">+ 프로젝트 추가</button>
+  </div>
+</section>
+
+
+<!-- ========== 04 작품 사진 ========== -->
+<section id="gallery">
+  <div class="container">
+    <p class="section-label">04 — Gallery</p>
+    <h2 class="section-title">작품 사진</h2>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-slot" id="gallery-1">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="4" width="26" height="20" rx="2" stroke="#8b92b8" stroke-width="1.3"/>
+          <circle cx="9" cy="12" r="2.5" stroke="#8b92b8" stroke-width="1.3"/>
+          <path d="M1 20l7-5 4 3.5 4-3 11 8.5" stroke="#8b92b8" stroke-width="1.3"/>
+        </svg><span>사진 1</span>
+      </div>
+      <div class="gallery-slot" id="gallery-2">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="4" width="26" height="20" rx="2" stroke="#8b92b8" stroke-width="1.3"/>
+          <circle cx="9" cy="12" r="2.5" stroke="#8b92b8" stroke-width="1.3"/>
+          <path d="M1 20l7-5 4 3.5 4-3 11 8.5" stroke="#8b92b8" stroke-width="1.3"/>
+        </svg><span>사진 2</span>
+      </div>
+      <div class="gallery-slot" id="gallery-3">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="4" width="26" height="20" rx="2" stroke="#8b92b8" stroke-width="1.3"/>
+          <circle cx="9" cy="12" r="2.5" stroke="#8b92b8" stroke-width="1.3"/>
+          <path d="M1 20l7-5 4 3.5 4-3 11 8.5" stroke="#8b92b8" stroke-width="1.3"/>
+        </svg><span>사진 3</span>
+      </div>
+      <div class="gallery-slot" id="gallery-4">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="4" width="26" height="20" rx="2" stroke="#8b92b8" stroke-width="1.3"/>
+          <circle cx="9" cy="12" r="2.5" stroke="#8b92b8" stroke-width="1.3"/>
+          <path d="M1 20l7-5 4 3.5 4-3 11 8.5" stroke="#8b92b8" stroke-width="1.3"/>
+        </svg><span>사진 4</span>
+      </div>
+      <div class="gallery-slot" id="gallery-5">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="4" width="26" height="20" rx="2" stroke="#8b92b8" stroke-width="1.3"/>
+          <circle cx="9" cy="12" r="2.5" stroke="#8b92b8" stroke-width="1.3"/>
+          <path d="M1 20l7-5 4 3.5 4-3 11 8.5" stroke="#8b92b8" stroke-width="1.3"/>
+        </svg><span>사진 5</span>
+      </div>
+      <div class="gallery-slot" id="gallery-6">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="4" width="26" height="20" rx="2" stroke="#8b92b8" stroke-width="1.3"/>
+          <circle cx="9" cy="12" r="2.5" stroke="#8b92b8" stroke-width="1.3"/>
+          <path d="M1 20l7-5 4 3.5 4-3 11 8.5" stroke="#8b92b8" stroke-width="1.3"/>
+        </svg><span>사진 6</span>
+      </div>
+      <!-- 사진 추가 버튼 (관리자 모드에서만 표시) -->
+      <button class="gallery-add-slot" id="gallery-add-btn" onclick="openGalleryModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span>사진 추가</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== 05 동영상 ========== -->
+<section id="video">
+  <div class="container">
+    <p class="section-label">05 — Video</p>
+    <h2 class="section-title">동영상</h2>
+
+    <div class="video-grid" id="video-grid">
+      <div class="video-slot" id="video-1">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="5" width="34" height="26" rx="3" stroke="#8b92b8" stroke-width="1.3"/>
+          <polygon points="14,12 14,24 26,18" fill="#8b92b8"/>
+        </svg><span>동영상 1</span>
+      </div>
+      <div class="video-slot" id="video-2">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="5" width="34" height="26" rx="3" stroke="#8b92b8" stroke-width="1.3"/>
+          <polygon points="14,12 14,24 26,18" fill="#8b92b8"/>
+        </svg><span>동영상 2</span>
+      </div>
+      <!-- 동영상 추가 버튼 (관리자 모드에서만 표시) -->
+      <button class="video-add-slot" id="video-add-btn" onclick="openVideoModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span>동영상 추가</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== 06 연락처 ========== -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">06 — Contact</p>
+    <h2 class="section-title">연락처</h2>
+
+    <div class="contact-grid">
+      <ul class="contact-list" id="contact-list">
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="#4d9fff" stroke-width="1.3"/>
+              <path d="M1 4.5l7 5 7-5" stroke="#4d9fff" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">이메일</div>
+            <!-- ===== FIX 6: 이메일 href 정상화 ===== -->
+            <div class="contact-value">
+              <a id="contact-email" href="mailto:example@email.com">example@email.com</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 2h3l1 3.5-1.5 1a9 9 0 004 4l1-1.5L14 10v3a1 1 0 01-1 1C6.373 14 2 9.627 2 4a1 1 0 011-1z" stroke="#4d9fff" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">전화번호</div>
+            <div class="contact-value" id="contact-phone">010-0000-0000</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" stroke="#4d9fff" stroke-width="1.3"/>
+              <path d="M5.5 8.5V8a2.5 2.5 0 015 0v.5" stroke="#4d9fff" stroke-width="1.3"/>
+              <rect x="5" y="8" width="6" height="4" rx="1" stroke="#4d9fff" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value"><a id="contact-github" href="#">링크를 입력하세요</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="14" height="14" rx="3" stroke="#4d9fff" stroke-width="1.3"/>
+              <circle cx="8" cy="8" r="3" stroke="#4d9fff" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">블로그 / SNS</div>
+            <div class="contact-value"><a id="contact-sns" href="#">링크를 입력하세요</a></div>
+          </div>
+        </li>
+      </ul>
+      <p id="contact-message">
+        채용 문의나 협업 제안은 위 연락처로 편하게 연락 주세요.
+        성실하게 답변 드리겠습니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== FOOTER ========== -->
+<footer id="footer">
+  <div class="container">
+    <p id="footer-copy">© 2025 강민상. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<!-- ========== LOGIN MODAL ========== -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-box">
+    <h3>관리자 로그인</h3>
+    <p>포트폴리오 편집 모드로 전환합니다.</p>
+    <input type="text"     id="login-id" placeholder="아이디" autocomplete="off">
+    <input type="password" id="login-pw" placeholder="비밀번호">
+    <p class="modal-error" id="login-error">아이디 또는 비밀번호가 틀렸습니다.</p>
+    <div class="modal-btns">
+      <button class="btn-ghost"    onclick="closeModal('login-modal')">취소</button>
+      <button class="btn-primary"  onclick="doLogin()">로그인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ACTIVITY ADD MODAL ========== -->
+<div class="modal-overlay" id="activity-modal">
+  <div class="modal-box">
+    <h3>활동 추가</h3>
+    <p>새 교내외 활동을 입력해 주세요.</p>
+    <input type="text"     id="act-year"  placeholder="연도 (예: 2024)">
+    <input type="text"     id="act-type"  placeholder="구분 (교내 / 교외 / 대회 등)">
+    <input type="text"     id="act-title" placeholder="활동명">
+    <textarea              id="act-desc"  placeholder="활동 설명"></textarea>
+    <div class="modal-btns">
+      <button class="btn-ghost"   onclick="closeModal('activity-modal')">취소</button>
+      <button class="btn-primary" onclick="addActivity()">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PROJECT ADD MODAL ========== -->
+<div class="modal-overlay" id="project-modal">
+  <div class="modal-box">
+    <h3>프로젝트 추가</h3>
+    <p>새 프로젝트 경험을 입력해 주세요.</p>
+    <input type="text"     id="prj-period" placeholder="기간 (예: 2024.03 – 2024.06 · 팀 프로젝트)">
+    <input type="text"     id="prj-title"  placeholder="프로젝트 이름">
+    <textarea              id="prj-desc"   placeholder="프로젝트 설명"></textarea>
+    <input type="text"     id="prj-stack"  placeholder="사용 기술 / 도구 (예: Python, Figma)">
+    <div class="modal-btns">
+      <button class="btn-ghost"   onclick="closeModal('project-modal')">취소</button>
+      <button class="btn-primary" onclick="addProject()">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== GALLERY ADD MODAL ========== -->
+<div class="modal-overlay" id="gallery-modal">
+  <div class="modal-box">
+    <h3>사진 추가</h3>
+    <p>이미지 URL을 입력하거나 파일을 선택하세요.</p>
+    <input type="text"  id="gal-url"  placeholder="이미지 URL (https://...)">
+    <input type="file"  id="gal-file" accept="image/*" style="color:var(--text-muted);font-size:.82rem;">
+    <input type="text"  id="gal-alt"  placeholder="사진 설명 (선택)">
+    <div class="modal-btns">
+      <button class="btn-ghost"   onclick="closeModal('gallery-modal')">취소</button>
+      <button class="btn-primary" onclick="addGalleryPhoto()">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== VIDEO ADD MODAL ========== -->
+<div class="modal-overlay" id="video-modal">
+  <div class="modal-box">
+    <h3>동영상 추가</h3>
+    <p>YouTube 영상 URL을 입력하세요.</p>
+    <input type="text" id="vid-url" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="modal-btns">
+      <button class="btn-ghost"   onclick="closeModal('video-modal')">취소</button>
+      <button class="btn-primary" onclick="addVideo()">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ADMIN TOOLBAR ========== -->
+<div id="admin-toolbar">
+  <h4>✦ 편집 모드</h4>
+  <button class="atb-btn" onclick="toggleEdit()">✏️ 텍스트 편집 켜기/끄기</button>
+  <button class="atb-btn" onclick="changeProfilePhoto()">🖼️ 프로필 사진 변경</button>
+  <button class="atb-btn" onclick="saveAll()">💾 저장</button>
+  <button class="atb-btn danger" onclick="doLogout()">로그아웃</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+  /* ---- constants ---- */
+  const ADMIN_ID = 'qwer1234';
+  const ADMIN_PW = 'qwer1234';
+  let isAdmin = false;
+  let editMode = false;
+
+  /* ---- editable elements (text content) ---- */
+  const EDITABLE_IDS = [
+    'header-name','header-tagline',
+    'about-text','info-school','info-dept','info-job','info-cert','info-interest',
+    'contact-phone','contact-github','contact-sns','contact-message','footer-copy'
+  ];
+
+  /* ============================================================
+     MOBILE NAV
+  ============================================================ */
+  function toggleMobile() {
+    const hb = document.getElementById('hamburger');
+    const mm = document.getElementById('mobile-menu');
+    hb.classList.toggle('open');
+    mm.classList.toggle('open');
+  }
+  function closeMobile() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  /* ============================================================
+     LOGIN / LOGOUT
+  ============================================================ */
+  function openLoginModal() {
+    if (isAdmin) { doLogout(); return; }
+    document.getElementById('login-id').value = '';
+    document.getElementById('login-pw').value = '';
+    document.getElementById('login-error').style.display = 'none';
+    openModal('login-modal');
+    setTimeout(() => document.getElementById('login-id').focus(), 100);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && document.getElementById('login-modal').classList.contains('open')) doLogin();
+  });
+
+  function doLogin() {
+    const id = document.getElementById('login-id').value.trim();
+    const pw = document.getElementById('login-pw').value;
+    if (id === ADMIN_ID && pw === ADMIN_PW) {
+      isAdmin = true;
+      closeModal('login-modal');
+      activateAdmin();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+    }
+  }
+
+  function activateAdmin() {
+    const btn = document.getElementById('admin-btn');
+    btn.textContent = '편집 중';
+    btn.classList.add('active');
+    document.getElementById('admin-toolbar').classList.add('open');
+    document.getElementById('add-activity-btn').style.display = 'inline-block';
+    document.getElementById('add-project-btn').style.display = 'inline-block';
+    document.getElementById('gallery-add-btn').style.display = 'flex';
+    document.getElementById('video-add-btn').style.display = 'flex';
+    toggleEdit();
+    showToast('관리자 모드 활성화');
+  }
+
+  function doLogout() {
+    isAdmin = false; editMode = false;
+    EDITABLE_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('contenteditable', 'false');
+    });
+    document.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable','false'));
+    const btn = document.getElementById('admin-btn');
+    btn.textContent = '관리자';
+    btn.classList.remove('active');
+    document.getElementById('admin-toolbar').classList.remove('open');
+    document.getElementById('add-activity-btn').style.display = 'none';
+    document.getElementById('add-project-btn').style.display = 'none';
+    document.getElementById('gallery-add-btn').style.display = 'none';
+    document.getElementById('video-add-btn').style.display = 'none';
+    showToast('로그아웃 되었습니다');
+  }
+
+  /* ============================================================
+     EDIT MODE TOGGLE
+  ============================================================ */
+  function toggleEdit() {
+    if (!isAdmin) return;
+    editMode = !editMode;
+    EDITABLE_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('contenteditable', editMode ? 'true' : 'false');
+    });
+    // Also make activity/project text editable
+    document.querySelectorAll('.activity-item h3, .activity-item p, .activity-year, .activity-type').forEach(el => {
+      el.setAttribute('contenteditable', editMode ? 'true' : 'false');
+    });
+    document.querySelectorAll('.project-item h3, .project-item p, .project-period, .project-stack').forEach(el => {
+      el.setAttribute('contenteditable', editMode ? 'true' : 'false');
+    });
+    showToast(editMode ? '텍스트 편집 모드 ON — 클릭해서 수정하세요' : '텍스트 편집 모드 OFF');
+  }
+
+  /* ============================================================
+     SAVE (localStorage)
+  ============================================================ */
+  function saveAll() {
+    try {
+      const data = {
+        version: 1,
+        texts: {},
+        activitiesHTML: document.getElementById('activities-list').innerHTML,
+        projectsHTML:   document.getElementById('projects-list').innerHTML,
+        galleryHTML:    document.getElementById('gallery-grid').innerHTML,
+        videoHTML:      document.getElementById('video-grid').innerHTML,
+        contactEmail:   document.getElementById('contact-email').textContent,
+        contactEmailHref: document.getElementById('contact-email').getAttribute('href'),
+      };
+      EDITABLE_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) data.texts[id] = el.innerHTML;
+      });
+      localStorage.setItem('kms_portfolio', JSON.stringify(data));
+      showToast('💾 저장 완료!');
+    } catch(e) { showToast('저장 중 오류가 발생했습니다'); }
+  }
+
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem('kms_portfolio');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data.texts) {
+        Object.entries(data.texts).forEach(([id, html]) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = html;
+        });
+      }
+      if (data.activitiesHTML) document.getElementById('activities-list').innerHTML = data.activitiesHTML;
+      if (data.projectsHTML)   document.getElementById('projects-list').innerHTML   = data.projectsHTML;
+      if (data.galleryHTML)    document.getElementById('gallery-grid').innerHTML    = data.galleryHTML;
+      if (data.videoHTML)      document.getElementById('video-grid').innerHTML      = data.videoHTML;
+      if (data.contactEmail) {
+        const em = document.getElementById('contact-email');
+        if (em) { em.textContent = data.contactEmail; em.href = data.contactEmailHref || '#'; }
+      }
+    } catch(e) { /* silent */ }
+  }
+
+  /* ============================================================
+     MODAL HELPERS
+  ============================================================ */
+  function openModal(id)  { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  // Close on backdrop click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+  });
+
+  /* ============================================================
+     ADD ACTIVITY
+  ============================================================ */
+  function openActivityModal() { openModal('activity-modal'); }
+  function addActivity() {
+    const year  = document.getElementById('act-year').value.trim()  || '2024';
+    const type  = document.getElementById('act-type').value.trim()  || '교내';
+    const title = document.getElementById('act-title').value.trim() || '활동명';
+    const desc  = document.getElementById('act-desc').value.trim()  || '활동 설명을 입력하세요.';
+    const list  = document.getElementById('activities-list');
+    const count = list.querySelectorAll('.activity-item').length + 1;
+    const div   = document.createElement('div');
+    div.className = 'activity-item';
+    div.id = `activity-${count}`;
+    div.innerHTML = `
+      <div class="activity-meta">
+        <div class="activity-year">${year}</div>
+        <div class="activity-type">${type}</div>
+      </div>
+      <div>
+        <h3>${title}</h3>
+        <p>${desc}</p>
+      </div>`;
+    list.appendChild(div);
+    if (editMode) {
+      div.querySelectorAll('h3,p,.activity-year,.activity-type').forEach(el => el.setAttribute('contenteditable','true'));
+    }
+    closeModal('activity-modal');
+    ['act-year','act-type','act-title','act-desc'].forEach(id => document.getElementById(id).value = '');
+    showToast('활동이 추가되었습니다');
+  }
+
+  /* ============================================================
+     ADD PROJECT
+  ============================================================ */
+  function openProjectModal() { openModal('project-modal'); }
+  function addProject() {
+    const period = document.getElementById('prj-period').value.trim() || '기간 미정';
+    const title  = document.getElementById('prj-title').value.trim()  || '프로젝트명';
+    const desc   = document.getElementById('prj-desc').value.trim()   || '프로젝트 설명을 입력하세요.';
+    const stack  = document.getElementById('prj-stack').value.trim()  || '사용 기술';
+    const list   = document.getElementById('projects-list');
+    const count  = list.querySelectorAll('.project-item').length + 1;
+    const div    = document.createElement('div');
+    div.className = 'project-item';
+    div.id = `project-${count}`;
+    div.innerHTML = `
+      <div class="project-period">${period}</div>
+      <h3>${title}</h3>
+      <p>${desc}</p>
+      <span class="project-stack">${stack}</span>`;
+    list.appendChild(div);
+    if (editMode) {
+      div.querySelectorAll('h3,p,.project-period,.project-stack').forEach(el => el.setAttribute('contenteditable','true'));
+    }
+    closeModal('project-modal');
+    ['prj-period','prj-title','prj-desc','prj-stack'].forEach(id => document.getElementById(id).value = '');
+    showToast('프로젝트가 추가되었습니다');
+  }
+
+  /* ============================================================
+     ADD GALLERY PHOTO
+  ============================================================ */
+  function openGalleryModal() { openModal('gallery-modal'); }
+  function addGalleryPhoto() {
+    const url    = document.getElementById('gal-url').value.trim();
+    const file   = document.getElementById('gal-file').files[0];
+    const alt    = document.getElementById('gal-alt').value.trim() || '작품 사진';
+    const grid   = document.getElementById('gallery-grid');
+    const addBtn = document.getElementById('gallery-add-btn');
+
+    const insertPhoto = (src) => {
+      const div = document.createElement('div');
+      div.className = 'gallery-slot';
+      div.innerHTML = `<img src="${src}" alt="${alt}" style="width:100%;height:100%;object-fit:cover;">`;
+      grid.insertBefore(div, addBtn);
+    };
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => { insertPhoto(e.target.result); };
+      reader.readAsDataURL(file);
+    } else if (url) {
+      insertPhoto(url);
+    }
+
+    closeModal('gallery-modal');
+    document.getElementById('gal-url').value = '';
+    document.getElementById('gal-file').value = '';
+    document.getElementById('gal-alt').value = '';
+    showToast('사진이 추가되었습니다');
+  }
+
+  /* ============================================================
+     ADD VIDEO
+  ============================================================ */
+  function openVideoModal() { openModal('video-modal'); }
+  function addVideo() {
+    let url = document.getElementById('vid-url').value.trim();
+    if (!url) return;
+    // Convert YouTube watch URL → embed URL
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([A-Za-z0-9_-]{11})/);
+    const embedSrc = m ? `https://www.youtube.com/embed/${m[1]}` : url;
+    const grid   = document.getElementById('video-grid');
+    const addBtn = document.getElementById('video-add-btn');
+    const div    = document.createElement('div');
+    div.className = 'video-slot';
+    div.innerHTML = `<iframe src="${embedSrc}" allowfullscreen title="동영상"></iframe>`;
+    grid.insertBefore(div, addBtn);
+    closeModal('video-modal');
+    document.getElementById('vid-url').value = '';
+    showToast('동영상이 추가되었습니다');
+  }
+
+  /* ============================================================
+     CHANGE PROFILE PHOTO
+  ============================================================ */
+  function changeProfilePhoto() {
+    const url = prompt('프로필 사진 URL을 입력하세요:');
+    if (!url) return;
+    const slot = document.getElementById('about-photo-slot');
+    slot.innerHTML = `<img src="${url}" alt="프로필 사진" style="width:100%;height:100%;object-fit:cover;">`;
+    showToast('프로필 사진이 변경되었습니다');
+  }
+
+  /* ============================================================
+     TOAST
+  ============================================================ */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* ============================================================
+     INIT
+  ============================================================ */
+  loadSaved();
+</script>
+</body>
+</html>
